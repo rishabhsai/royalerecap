@@ -1,66 +1,52 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+"use client";
+import { useState } from 'react';
+import InputSection from '@/components/InputSection';
+import StatsPoster from '@/components/StatsPoster';
+import { calculateStats } from '@/utils/statsCalculator';
 
 export default function Home() {
+  const [loading, setLoading] = useState(false);
+  const [stats, setStats] = useState(null);
+  const [playerTag, setPlayerTag] = useState('');
+
+  const handleDataLoaded = (battles, tag) => {
+    try {
+      // Calculate stats from the raw battle log
+      const calculatedStats = calculateStats(battles);
+      setStats(calculatedStats);
+      setPlayerTag(tag);
+    } catch (err) {
+      console.error("Error calculating stats:", err);
+      alert("Failed to calculate stats from the provided data.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleReset = () => {
+    setStats(null);
+    setPlayerTag('');
+  };
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.js file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="min-h-screen flex flex-col items-center justify-center p-4 relative">
+      {/* Background Elements */}
+      <div className="fixed inset-0 pointer-events-none z-0">
+        <div className="absolute top-0 left-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+      </div>
+
+      <div className="relative z-10 w-full">
+        {loading ? (
+          <div className="flex flex-col items-center gap-4 animate-pulse">
+            <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+            <p className="text-xl font-bold text-white">Analyzing Battle Log...</p>
+          </div>
+        ) : !stats ? (
+          <InputSection onDataLoaded={handleDataLoaded} setLoading={setLoading} />
+        ) : (
+          <StatsPoster stats={stats} playerTag={playerTag} onReset={handleReset} />
+        )}
+      </div>
+    </main>
   );
 }
