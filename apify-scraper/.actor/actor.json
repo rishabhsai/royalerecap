@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "name": "royaleapi-scraper",
+    "title": "RoyaleAPI Clash Royale Scraper",
+    "description": "Scrapes player time spent playing, wins, losses, and three-crown wins from RoyaleAPI",
+    "version": "0.1",
+    "meta": {
+        "templateId": "playwright-js"
+    },
+    "input": {
+        "title": "RoyaleAPI Scraper Input",
+        "type": "object",
+        "schemaVersion": 1,
+        "properties": {
+            "playerTag": {
+                "title": "Player Tag",
+                "type": "string",
+                "description": "Clash Royale player tag (with or without #)",
+                "editor": "textfield",
+                "example": "V29QPQJUG"
+            }
+        },
+        "required": [
+            "playerTag"
+        ]
+    }
+}

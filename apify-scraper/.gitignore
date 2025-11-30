@@ -1,0 +1,5 @@
+# Apify Scraper
+node_modules/
+apify_storage/
+.apify/
+dist/
