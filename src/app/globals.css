@@ -1,15 +1,20 @@
+/* Add Google Fonts import for Lilita One */
+@import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+
 :root {
-  --background: #0f0f13;
+  --background: #4169E1;
+  /* Clash Royale Royal Blue */
   --foreground: #ffffff;
   --primary: #ffd700;
-  /* Gold */
-  --secondary: #3b82f6;
-  /* Blue */
-  --accent: #ef4444;
-  /* Red */
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --font-main: var(--font-outfit), sans-serif;
+  /* Clash Royale Gold */
+  --secondary: #5ba3ff;
+  /* Lighter Blue */
+  --accent: #ff6b6b;
+  /* Accent Red */
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --font-main: 'Lilita One', 'Impact', 'Arial Black', sans-serif;
+  /* Bold comic-style font similar to Supercell-Magic */
 }
 
 * {
@@ -29,10 +34,29 @@ body {
 }
 
 body {
-  background: url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=1920&q=80') center/cover no-repeat fixed,
-    linear-gradient(180deg, #4a90e2 0%, #67b26f 50%, #4ca2cd 100%);
+  background: url('/background.jpg') center/contain no-repeat fixed;
+  /* Custom Clash Royale background image - full image visible on all devices */
   min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
 }
+
+/* Alternative: Pattern overlay for extra depth */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 60% 80%, rgba(255, 255, 255, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
 
 a {
   color: inherit;
